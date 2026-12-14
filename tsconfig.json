@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "types": ["node", "@playwright/test"]
+  },
+  "include": ["pages/**/*.ts", "tests/**/*.ts", "test-data/**/*.ts", "utils/**/*.ts","playwright.config.ts"]
+}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard – Mock</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header><a class="logo" href="/" data-testid="logo">PolicyStreet</a></header>
+  <main>
+    <h1 data-testid="dashboard-heading">Dashboard</h1>
+    <p>Welcome, <span data-testid="user-email"></span></p>
+  </main>
+  <script>
+    const user = sessionStorage.getItem('user');
+    if (!user) window.location.replace('/login');
+    document.querySelector('[data-testid="user-email"]').textContent = user;
+  </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Login – Mock</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/common.js"></script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="/" data-testid="logo">PolicyStreet</a>
+    <select data-testid="language-select" aria-label="Language">
+      <option value="en">English</option>
+      <option value="ms">Bahasa Melayu</option>
+    </select>
+  </header>
+
+  <main>
+    <h1 data-i18n="loginTitle">Log in</h1>
+    <form id="login-form" novalidate>
+      <label for="email" data-i18n="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" data-testid="email-input" />
+      <p class="error" data-testid="email-error"></p>
+
+      <label for="password" data-i18n="password">Password</label>
+      <div class="pw-wrap">
+        <input id="password" name="password" type="password" autocomplete="current-password" data-testid="password-input" />
+        <button type="button" data-testid="toggle-password" aria-label="Show password">Show</button>
+      </div>
+      <p class="error" data-testid="password-error"></p>
+
+      <button type="submit" class="primary" data-testid="login-button" data-i18n="loginBtn">Log In</button>
+      <div class="alert error-box" data-testid="login-error" role="alert" hidden></div>
+    </form>
+
+    <div class="links">
+      <a href="/forgot-password" data-testid="forgot-password-link" data-i18n="forgotLink">Forgot password?</a>
+    </div>
+  </main>
+
+  <a class="whatsapp" data-testid="whatsapp-button" href="https://wa.me/60123456789" target="_blank" rel="noopener">WhatsApp</a>
+
+  <script>
+    const MIN_PW = 8;
+
+    const form = document.getElementById('login-form');
+    const email = document.querySelector('[data-testid="email-input"]');
+    const password = document.querySelector('[data-testid="password-input"]');
+    const emailErr = document.querySelector('[data-testid="email-error"]');
+    const pwErr = document.querySelector('[data-testid="password-error"]');
+    const loginErr = document.querySelector('[data-testid="login-error"]');
+    const toggle = document.querySelector('[data-testid="toggle-password"]');
+
+    toggle.addEventListener('click', () => {
+      const show = password.type === 'password';
+      password.type = show ? 'text' : 'password';
+      toggle.textContent = show ? 'Hide' : 'Show';
+      toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      emailErr.textContent = '';
+      pwErr.textContent = '';
+      loginErr.hidden = true;
+
+      const e1 = email.value.trim();
+      const p1 = password.value;
+      let ok = true;
+
+      if (!e1) { emailErr.textContent = 'Email is required'; ok = false; }
+      else if (!EMAIL_RE.test(e1)) { emailErr.textContent = 'Please enter a valid email'; ok = false; }
+
+      if (!p1) { pwErr.textContent = 'Password is required'; ok = false; }
+      else if (p1.length < MIN_PW) { pwErr.textContent = `Password must be at least ${MIN_PW} characters`; ok = false; }
+
+      if (!ok) return;
+
+      // Backend treats email case-insensitively and returns one generic error.
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: e1, password: p1 }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        sessionStorage.setItem('user', data.email);
+        window.location.href = '/dashboard';
+      } else {
+        loginErr.textContent = data.message;
+        loginErr.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

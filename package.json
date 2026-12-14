@@ -1,0 +1,21 @@
+{
+  "name": "q2-playwright-login-forgot-password",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript automated tests for Login and Forgot Password using the Page Object Model",
+  "private": true,
+  "scripts": {
+    "mock": "node mock-app/server.js",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:login": "playwright test tests/login.spec.ts",
+    "test:forgot": "playwright test tests/forgot-password.spec.ts",
+    "test:reset": "playwright test tests/reset-password.spec.ts",
+    "test:smoke": "playwright test --grep @smoke",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
